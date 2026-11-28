@@ -33,8 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   modulo.noValidate = true;
 
   const campo = (id) => document.getElementById(id);
-  const recapito = campo("recapito");
-  const etichettaRecapito = campo("recapito-etichetta");
+  const valore = (id) => campo(id).value.trim();
   const riepilogo = campo("riepilogo-errori");
   // Pagina di conferma, relativa a questa pagina: funziona anche con un prefisso (es. /germoglio/).
   const grazie = new URL("grazie/", location.href.split(/[?#]/)[0]).href;
@@ -45,32 +44,28 @@ document.addEventListener("DOMContentLoaded", () => {
     modulo.specialita.value = richiesta;
   }
 
-  // Il campo recapito cambia in base al canale scelto
+  // La fascia oraria ha senso solo se si preferisce essere richiamati al telefono
+  const fascia = campo("fascia-gruppo");
   const aggiornaCanale = () => {
     const email = modulo.canale.value === "email";
-    recapito.type = email ? "email" : "tel";
-    recapito.autocomplete = email ? "email" : "tel";
-    recapito.inputMode = email ? "email" : "tel";
-    etichettaRecapito.textContent = email ? "Indirizzo email" : "Numero di telefono";
+    if (fascia) { fascia.hidden = email; fascia.disabled = email; }
   };
   modulo.querySelectorAll('input[name="canale"]').forEach((r) => r.addEventListener("change", aggiornaCanale));
   aggiornaCanale();
 
+  // Nell'ordine in cui compaiono nel modulo
   const regole = [
-    ["nome", () => modulo.nome.value.trim().length >= 2, "Scrivi il tuo nome e cognome."],
+    ["nome", () => valore("nome").length >= 2, "Scrivi il nome e cognome del genitore o tutore."],
+    ["telefono", () => /^\+?[\d\s.\-()]{6,20}$/.test(valore("telefono")), "Scrivi un numero di telefono valido."],
+    ["email", () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valore("email")), "Scrivi un indirizzo email valido."],
+    ["nome-bambino", () => valore("nome-bambino").length >= 2, "Scrivi il nome e cognome del bambino o ragazzo."],
     ["eta", () => {
-      const v = modulo.eta.value.trim();
+      const v = valore("eta");
       const n = Number(v);
       const max = modulo.eta_unita.value === "mesi" ? 24 : 18;
       return v !== "" && Number.isInteger(n) && n >= 0 && n <= max;
     }, "Indica l’età del bambino: un numero intero, fino a 18 anni o 24 mesi."],
     ["specialita", () => modulo.specialita.value !== "", "Scegli una specialità, oppure “Non so”."],
-    ["recapito", () => {
-      const v = recapito.value.trim();
-      return modulo.canale.value === "email"
-        ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
-        : /^\+?[\d\s.\-()]{6,20}$/.test(v);
-    }, () => modulo.canale.value === "email" ? "Scrivi un indirizzo email valido." : "Scrivi un numero di telefono valido."],
     ["consenso", () => modulo.consenso.checked, "Per inviare la richiesta serve il consenso al trattamento dei dati."],
   ];
 

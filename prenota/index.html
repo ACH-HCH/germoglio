@@ -13,6 +13,18 @@
   <link rel="preload" href="/germoglio/fonts/atkinson-next-var.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="/germoglio/css/main.css">
   <link rel="icon" href="/germoglio/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/germoglio/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Germoglio">
+  <meta property="og:title" content="Richiedi una televisita · Germoglio">
+  <meta property="og:description" content="Richiedi una televisita pediatrica specialistica: ti ricontattiamo per fissare l’appuntamento.">
+  <meta property="og:url" content="https://ach-hch.github.io/germoglio/prenota/">
+  <meta property="og:image" content="https://ach-hch.github.io/germoglio/img/anteprima-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Germoglio: visite pediatriche specialistiche in videochiamata">
+  <meta name="twitter:card" content="summary_large_image">
   <script src="/germoglio/js/js-attivo.js"></script>
   <script src="/germoglio/js/main.js" defer=""></script>
 </head>
@@ -54,7 +66,7 @@
     <article class="pagina">
   <header class="contenitore intestazione-pagina">
     <h1>Richiesta di televisita</h1>
-    <p class="attacco">Quattro informazioni per poterti ricontattare. Della salute di tuo figlio parlerai direttamente con il medico.</p>
+    <p class="attacco">Bastano i tuoi recapiti e pochi dati sul bambino per poterti ricontattare. Della sua salute parlerai direttamente con il medico.</p>
   </header>
   <div class="contenitore griglia pagina__corpo">
     <div class="prosa modulo-contenitore">
@@ -68,57 +80,90 @@
       <form class="modulo" action="https://example.invalid/germoglio/richieste" method="post" data-modalita="demo">
         <p class="modulo__salute"><strong>Non inserire informazioni sulla salute del bambino</strong> (sintomi, diagnosi, terapie): ne parlerai con il medico durante la visita.</p>
 
-        <div class="campo">
-          <label for="nome">Il tuo nome e cognome</label>
-          <input id="nome" name="nome" type="text" autocomplete="name" required="" maxlength="80">
-          <p class="campo__errore" id="nome-errore" hidden=""></p>
-        </div>
+        <fieldset class="modulo__sezione">
+          <legend class="modulo__sezione-titolo">Genitore o tutore</legend>
 
-        <fieldset class="campo campo--gruppo">
-          <legend>Età del bambino</legend>
-          <div class="campo__riga">
-            <div>
-              <label for="eta" class="visivamente-nascosto">Età, in numero</label>
-              <input id="eta" name="eta" type="number" inputmode="numeric" min="0" max="18" step="1" required="" class="campo__corto">
-            </div>
-            <div>
-              <label for="eta-unita" class="visivamente-nascosto">Unità di misura dell’età</label>
-              <select id="eta-unita" name="eta_unita">
-                <option value="anni">anni</option>
-                <option value="mesi">mesi</option>
-              </select>
-            </div>
+          <div class="campo">
+            <label for="nome">Nome e cognome</label>
+            <input id="nome" name="nome_genitore" type="text" autocomplete="name" required="" maxlength="80">
+            <p class="campo__errore" id="nome-errore" hidden=""></p>
           </div>
-          <p class="campo__errore" id="eta-errore" hidden=""></p>
-        </fieldset>
 
-        <div class="campo">
-          <label for="specialita">Specialità</label>
-          <select id="specialita" name="specialita" required="">
-            <option value="">Scegli una specialità</option>
-            <option value="endocrinologia">Endocrinologia</option>
-            <option value="gastroenterologia">Gastroenterologia</option>
-            <option value="ematologia">Ematologia</option>
-            <option value="allergologia-pneumologia">Allergologia e pneumologia</option>
-            <option value="infettivologia">Infettivologia</option>
-            <option value="non-so">Non so, vorrei un’indicazione</option>
-          </select>
-          <p class="campo__errore" id="specialita-errore" hidden=""></p>
-        </div>
+          <div class="campo">
+            <label for="telefono">Telefono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required="" maxlength="25">
+            <p class="campo__errore" id="telefono-errore" hidden=""></p>
+          </div>
 
-        <fieldset class="campo campo--gruppo">
-          <legend>Come preferisci essere ricontattato?</legend>
-          <div class="campo__scelte">
-            <label class="scelta"><input type="radio" name="canale" value="telefono" checked=""> Telefono</label>
-            <label class="scelta"><input type="radio" name="canale" value="email"> Email</label>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required="" maxlength="120">
+            <p class="campo__errore" id="email-errore" hidden=""></p>
           </div>
         </fieldset>
 
-        <div class="campo">
-          <label for="recapito" id="recapito-etichetta">Numero di telefono</label>
-          <input id="recapito" name="recapito" type="tel" autocomplete="tel" required="" maxlength="120">
-          <p class="campo__errore" id="recapito-errore" hidden=""></p>
-        </div>
+        <fieldset class="modulo__sezione">
+          <legend class="modulo__sezione-titolo">Bambino o ragazzo</legend>
+
+          <div class="campo">
+            <label for="nome-bambino">Nome e cognome</label>
+            <input id="nome-bambino" name="nome_bambino" type="text" autocomplete="off" required="" maxlength="80">
+            <p class="campo__errore" id="nome-bambino-errore" hidden=""></p>
+          </div>
+
+          <fieldset class="campo campo--gruppo">
+            <legend>Età</legend>
+            <div class="campo__riga">
+              <div>
+                <label for="eta" class="visivamente-nascosto">Età, in numero</label>
+                <input id="eta" name="eta" type="number" inputmode="numeric" min="0" max="18" step="1" required="" class="campo__corto">
+              </div>
+              <div>
+                <label for="eta-unita" class="visivamente-nascosto">Unità di misura dell’età</label>
+                <select id="eta-unita" name="eta_unita">
+                  <option value="anni">anni</option>
+                  <option value="mesi">mesi</option>
+                </select>
+              </div>
+            </div>
+            <p class="campo__errore" id="eta-errore" hidden=""></p>
+          </fieldset>
+
+          <div class="campo">
+            <label for="specialita">Specialità</label>
+            <select id="specialita" name="specialita" required="">
+              <option value="">Scegli una specialità</option>
+              <option value="endocrinologia">Endocrinologia</option>
+              <option value="gastroenterologia">Gastroenterologia</option>
+              <option value="ematologia">Ematologia</option>
+              <option value="allergologia-pneumologia">Allergologia e pneumologia</option>
+              <option value="infettivologia">Infettivologia</option>
+              <option value="non-so">Non so, vorrei un’indicazione</option>
+            </select>
+            <p class="campo__errore" id="specialita-errore" hidden=""></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="modulo__sezione">
+          <legend class="modulo__sezione-titolo">Ricontatto</legend>
+
+          <fieldset class="campo campo--gruppo">
+            <legend>Come preferisci essere ricontattato?</legend>
+            <div class="campo__scelte">
+              <label class="scelta"><input type="radio" name="canale" value="telefono" checked=""> Telefono</label>
+              <label class="scelta"><input type="radio" name="canale" value="email"> Email</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo campo--gruppo" id="fascia-gruppo">
+            <legend>Quando preferisci essere richiamato? <span class="campo__facoltativo">(facoltativo)</span></legend>
+            <div class="campo__scelte">
+              <label class="scelta"><input type="radio" name="fascia" value="mattina"> Mattina</label>
+              <label class="scelta"><input type="radio" name="fascia" value="pomeriggio"> Pomeriggio</label>
+              <label class="scelta"><input type="radio" name="fascia" value="indifferente" checked=""> Indifferente</label>
+            </div>
+          </fieldset>
+        </fieldset>
 
         <div class="campo campo--esca" aria-hidden="true">
           <label for="sito_web">Lascia vuoto questo campo</label>
@@ -161,9 +206,12 @@
     <div>
       <h2 class="etichetta">Società</h2>
       <p><span class="segnaposto">[Ragione sociale da definire]</span><br>
-      P.IVA <span class="segnaposto">[P.IVA da inserire]</span><br>
-      <span class="segnaposto">[Indirizzo della sede]</span>, <span class="segnaposto">[CAP]</span> <span class="segnaposto">[Comune]</span> (PR)</p>
-      <p>Direttore sanitario: <span class="segnaposto">[Nome e cognome del direttore sanitario]</span></p>
+      <span class="segnaposto">[Indirizzo della sede]</span>, <span class="segnaposto">[CAP]</span> <span class="segnaposto">[Comune]</span> (PR)<br>
+      P.IVA <span class="segnaposto">[P.IVA da inserire]</span> · REA <span class="segnaposto">[Numero REA, es. PR-000000]</span><br>
+      <span class="segnaposto">[Capitale sociale, se società di capitali]</span><br>
+      PEC <span class="segnaposto">[pec@da-definire.it]</span></p>
+      <p>Direttore sanitario: <span class="segnaposto">[Nome e cognome del direttore sanitario]</span><br>
+      Autorizzazioni: <span class="segnaposto">[Estremi di eventuali autorizzazioni o iscrizioni da verificare]</span></p>
     </div>
     <div>
       <h2 class="etichetta">Pagine</h2>

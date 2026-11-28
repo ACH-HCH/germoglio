@@ -464,7 +464,7 @@ strong { font-weight: 650; }
 }
 
 /* 9. Movimento: un solo momento animato, il palco delle specialità.
-   Solo con animazioni guidate dallo scroll e senza riduzione del movimento;
+   Solo su schermi larghi, con animazioni guidate dallo scroll e senza riduzione del movimento;
    altrimenti ogni pannello mostra la sua tavola. */
 @keyframes tavola-ciclo {
   0%   { stroke-dashoffset: 1.02; }
@@ -478,7 +478,7 @@ strong { font-weight: 650; }
 }
 
 @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 62.0625rem) {
     .specialita {
       timeline-scope: --p-endocrinologia, --p-gastroenterologia, --p-ematologia, --p-allergologia-pneumologia, --p-infettivologia;
     }
@@ -515,24 +515,6 @@ strong { font-weight: 650; }
 }
 @keyframes compari-ciclo { 0%, 15% { opacity: 0; } 30%, 75% { opacity: 1; } 90%, 100% { opacity: 0; } }
 
-@media (max-width: 62rem) {
-  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
-    @media (prefers-reduced-motion: no-preference) {
-      .specialita__palco {
-        grid-column: 1 / -1;
-        top: 0;
-        height: 36svh;
-        z-index: 2;
-        background: var(--carta);
-        border-bottom: 1px solid var(--filo);
-      }
-      .tavola--palco { height: calc(36svh - 2rem); }
-      .specialita__elenco { grid-column: 1 / -1; }
-      .pannello { min-height: 60svh; padding-block: var(--s-4); }
-      .pannello a { scroll-margin-top: 40svh; }
-    }
-  }
-}
 
 
 /* 10. Pagine interne — più sobrie */
@@ -613,7 +595,7 @@ strong { font-weight: 650; }
 @media (max-width: 62rem) {
   .prosa, .pagina__laterale, .intestazione-specialita__testo { grid-column: 1 / -1; }
   .pagina__laterale { position: static; }
-  .intestazione-specialita__tavola { grid-column: 1 / -1; grid-row: 1; max-width: 11rem; justify-self: start; }
+  .intestazione-specialita__tavola { grid-column: 1 / -1; max-width: 8rem; justify-self: start; }
   .intestazione-specialita__tavola figcaption { display: none; }
   .intestazione-pagina { padding-block: var(--s-5) var(--s-4); }
   .pagina__corpo { padding-top: var(--s-5); }
@@ -625,18 +607,19 @@ strong { font-weight: 650; }
 
 /* Team */
 .nota-provvisoria { margin-top: var(--s-5); padding: var(--s-2) var(--s-3); border: 1px dashed rgb(134 57 31 / 0.45); background: #FBF6EA; max-width: 46rem; font-size: var(--t-0); }
-.team { list-style: none; padding: 0; margin-top: var(--s-5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
-.medico__ritratto { position: relative; }
-.medico__foto-nota { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font-size: var(--t-0); color: var(--inchiostro-tenue); }
-.medico__nome { font-size: var(--t-2); margin-top: var(--s-3); }
-.medico__titolo { margin-top: var(--s-1); font-size: var(--t-0); }
-.medico__dati { margin-top: var(--s-2); border-top: 1px solid var(--filo); font-size: var(--t-0); }
-.medico__dati > div { padding-block: 0.5rem; border-bottom: 1px solid var(--filo); display: grid; gap: 0.1rem; }
+.team { list-style: none; padding: 0; margin-top: var(--s-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); }
+.medico { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-items: start; padding-bottom: var(--s-4); border-bottom: 1px solid var(--filo); }
+.medico__ritratto { position: relative; grid-row: 1 / 4; }
+.medico__foto-nota { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; font-size: 0.75rem; line-height: 1.2; color: var(--inchiostro-tenue); }
+.medico__nome { font-size: var(--t-2); }
+.medico__titolo { font-size: var(--t-0); }
+.medico__dati { border-top: 1px solid var(--filo); font-size: var(--t-0); }
+.medico__dati > div { padding-block: 0.4rem; border-bottom: 1px solid var(--filo); display: grid; gap: 0.1rem; }
 .medico__dati dd { margin: 0; }
 .direzione { margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--filo-forte); }
 .direzione p { margin-top: var(--s-1); }
-@media (max-width: 62rem) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 30rem) { .team { gap: var(--s-5) var(--s-3); } .medico__nome { font-size: var(--t-1); } .medico__foto-nota { display: none; } }
+@media (max-width: 62rem) { .team { grid-template-columns: 1fr; } }
+@media (max-width: 30rem) { .medico { grid-template-columns: 5rem minmax(0, 1fr); } .medico__foto-nota { display: none; } }
 
 /* Domande frequenti */
 .faq section + section { margin-top: var(--s-5); }
@@ -701,3 +684,28 @@ strong { font-weight: 650; }
 .pagina-404__testo h1 { margin-top: var(--s-3); }
 .pagina-404__figura { grid-column: 9 / 12; }
 @media (max-width: 62rem) { .pagina-404__testo, .pagina-404__figura { grid-column: 1 / -1; } .pagina-404__figura { max-width: 12rem; } }
+.campo__facoltativo { font-weight: 400; color: var(--inchiostro-tenue); }
+.campo[hidden] { display: none; }
+
+/* 11. Stampa: testo leggibile su carta, senza navigazione né pulsanti */
+@media print {
+  @page { margin: 18mm 16mm; }
+  body { font-size: 11pt; color: #000; background: #fff; }
+  .salta, .testata__menu, .navigazione, .pulsante, .specialita__palco, .pagina__laterale .riquadro-richiesta,
+  .altre-specialita, .piede__griglia > div:nth-child(3), .modulo, .modulo__riepilogo { display: none !important; }
+  .fascia-emergenza { background: none; color: #000; border: 1pt solid #000; }
+  .fascia-emergenza a { color: #000; }
+  .testata { border-bottom: 1pt solid #000; }
+  .pausa { background: none; color: #000; border: 1pt solid #000; }
+  .pausa h2, .pausa p, .pausa__numeri a, .pausa__nota { color: #000; }
+  .prosa, .pagina__laterale, .chi__testo, .passi, .tabella-pratica { grid-column: 1 / -1 !important; }
+  .pagina__laterale { position: static; }
+  .scena, .intestazione-pagina, .pagina__corpo { padding-block: 6mm !important; }
+  h1, h2, h3 { break-after: avoid; color: #000; }
+  .prosa a[href^="http"]::after, .prosa a[href^="/"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  .segnaposto { outline: 1pt dashed #000; background: none; }
+  .tavola { max-width: 45mm; }
+}
+.modulo__sezione { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-3); }
+.modulo__sezione + .modulo__sezione { padding-top: var(--s-4); border-top: 1px solid var(--filo); }
+.modulo__sezione-titolo { float: left; width: 100%; font-family: var(--f-titoli); font-size: var(--t-2); color: var(--bosco); padding: 0; margin-bottom: var(--s-1); }
