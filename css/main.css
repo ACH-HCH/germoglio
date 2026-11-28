@@ -351,170 +351,330 @@ strong { font-weight: 650; }
 @media (max-width: 62rem) { .piede__griglia { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 36rem) { .piede__griglia { grid-template-columns: 1fr; gap: var(--s-4); } }
 
-/* Tavole botaniche — inchiostro su bianco, come un'incisione */
+/* Tavole botaniche: tratto pulito, verde salvia tenue nelle foglie, seme ocra */
 .tavola { width: 100%; height: auto; overflow: visible; }
 .tavola .t {
   fill: none;
-  stroke: var(--inchiostro);
+  stroke: var(--bosco);
   stroke-width: var(--sw, 1.1);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 /* spessore in unità SVG, tarato sulla dimensione a cui ogni figura è mostrata */
-.tavola--palco { --sw: 0.72; }
-.tavola--grande { --sw: 0.8; }
-.tavola .fusto { stroke-width: calc(var(--sw, 1.1) * 1.35); }
-.tavola .radice { stroke-width: calc(var(--sw, 1.1) * 0.8); }
-.tavola .nervo { stroke-width: calc(var(--sw, 1.1) * 0.55); }
-.tavola .ombra { stroke-width: calc(var(--sw, 1.1) * 0.45); stroke-opacity: 0.85; stroke-linecap: butt; }
-.tavola .tratteggio { stroke-width: calc(var(--sw, 1.1) * 0.5); stroke-linecap: butt; }
-.tavola .anello { stroke-width: calc(var(--sw, 1.1) * 0.5); stroke-dasharray: 0.01 0.02; }
-.tavola .suolo { stroke-width: calc(var(--sw, 1.1) * 0.8); }
+.tavola--palco { --sw: 0.78; }
+.tavola--seme { --sw: 1.05; }
+.tavola--radici, .tavola--foglia { --sw: 1.1; }
+.tavola .fusto { stroke-width: calc(var(--sw, 1.1) * 1.3); }
+.tavola .f { fill: var(--germoglio); fill-opacity: 0.22; }
+.tavola .nervo, .tavola .tratteggio { stroke-width: calc(var(--sw, 1.1) * 0.6); stroke-opacity: 0.75; }
+.tavola .anello { stroke-width: calc(var(--sw, 1.1) * 0.6); stroke-dasharray: 0.012 0.018; stroke-opacity: 0.55; }
+.tavola .radice { stroke-width: calc(var(--sw, 1.1) * 0.85); stroke-opacity: 0.85; }
+.tavola .seme, .tavola .seme-base { fill: var(--ocra-tenue); fill-opacity: 1; }
+.tavola .suolo { stroke-opacity: 0.6; }
 
 .ritratto { width: 100%; height: auto; }
-.ritratto__fondo { fill: var(--carta-scura); stroke: var(--filo-forte); }
+.ritratto__fondo { fill: #FFFFFF; stroke: var(--filo-forte); }
 .ritratto__cornice { fill: none; stroke: var(--filo); }
-.ritratto__pianta { fill: none; stroke: var(--inchiostro); stroke-opacity: 0.35; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ritratto__pianta { fill: none; stroke: var(--bosco); stroke-opacity: 0.45; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
-/* 8. Home. Sezioni con impaginazioni diverse, nessun effetto tranne il palco delle specialità */
-.scena { padding-block: var(--s-7); border-top: 1px solid var(--filo); }
-.scena__griglia { row-gap: var(--s-4); align-items: start; }
-.scena__titolo { margin-bottom: var(--s-5); }
+/* 8. Home — scene. Stato di base: statico, completo e leggibile. */
+.scena { padding-block: var(--s-7); }
+.scena__griglia { align-items: center; row-gap: var(--s-5); }
+.scena__intestazione { max-width: 46rem; margin-bottom: var(--s-5); }
 
-.scena--apertura { border-top: 0; padding-block: var(--s-6) var(--s-7); }
-.scena--apertura .scena__griglia { align-items: center; }
-.apertura__testo { grid-column: 1 / 8; }
-.apertura__testo > * + * { margin-top: var(--s-3); }
-.apertura__luogo { color: var(--inchiostro-tenue); font-size: var(--t-0); }
-.apertura__testo h1 { margin-top: var(--s-2); }
-.apertura__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4) !important; }
-.apertura__figura { grid-column: 8 / 13; max-width: 24rem; justify-self: center; width: 100%; }
+.home .etichetta + h1 { margin-top: var(--s-3); }
+.tavola + figcaption, figure > figcaption.etichetta { margin-top: var(--s-2); }
 
-.chi__titolo, .come__titolo, .medici__testo, .richiesta__titolo { grid-column: 1 / 5; }
-.chi__testo { grid-column: 5 / 12; }
-.chi__testo > * + * { margin-top: var(--s-3); }
-.fatti { display: grid; margin-top: var(--s-4) !important; border-top: 1px solid var(--filo-forte); }
+/* 0 · Seme */
+.scena--seme { padding-block: var(--s-5) var(--s-6); min-height: calc(100svh - 7rem); display: flex; align-items: center; }
+.scena--seme .scena__griglia { width: 100%; }
+.seme__testo { grid-column: 1 / 8; }
+
+.seme__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-5); }
+.seme__figura { grid-column: 8 / 13; max-width: 30rem; justify-self: end; width: 100%; }
+.seme__didascalia { text-align: center; }
+
+/* 1 · Radici */
+.scena--radici { border-top: 1px solid var(--filo); }
+.radici__figura { grid-column: 1 / 6; max-width: 22rem; }
+.radici__testo { grid-column: 7 / 13; }
+.radici__testo > * + * { margin-top: var(--s-3); }
+.fatti { display: grid; gap: 0; margin-top: var(--s-5) !important; border-top: 1px solid var(--filo-forte); }
 .fatti > div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--s-2); padding-block: var(--s-2); border-bottom: 1px solid var(--filo); }
-.fatti dt { font-weight: 650; font-size: var(--t-0); padding-top: 0.15em; }
+.fatti dt { padding-top: 0.15em; font-weight: 650; font-size: var(--t-0); }
 .fatti dd { margin: 0; }
 
+/* 2 · Specialità */
+.scena--specialita { border-top: 1px solid var(--filo); padding-bottom: var(--s-6); }
 .specialita { align-items: start; }
 .specialita__palco { display: none; }
 .specialita__elenco { grid-column: 1 / 13; list-style: none; padding: 0; border-top: 1px solid var(--filo-forte); }
 .pannello {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--s-4);
   align-items: center;
-  padding-block: var(--s-4);
+  padding-block: var(--s-5);
   border-bottom: 1px solid var(--filo);
 }
-.pannello__tavola { max-width: 12rem; justify-self: center; width: 100%; }
+.pannello__tavola { max-width: 15rem; justify-self: center; width: 100%; }
 .pannello__testo > * + * { margin-top: var(--s-2); }
 .pannello__testo h3 { font-size: var(--t-3); }
 .pannello__testo h3 a { color: var(--bosco); text-decoration-color: var(--filo-forte); }
 .pannello__testo h3 a:hover { text-decoration-color: currentColor; }
 .pannello__distanza { color: var(--inchiostro-tenue); font-size: var(--t-0); line-height: 1.55; max-width: 32em; }
+.pannello__testo .collegamento-freccia { display: inline-block; margin-top: var(--s-3); }
 
-.passi { grid-column: 5 / 13; list-style: none; padding: 0; counter-reset: passo; border-top: 1px solid var(--filo-forte); }
-.passi li { counter-increment: passo; display: grid; grid-template-columns: 3rem 1fr; column-gap: var(--s-2); padding-block: var(--s-3); border-bottom: 1px solid var(--filo); }
-.passi li::before { content: counter(passo); grid-row: 1 / 3; font-family: var(--f-titoli); font-size: var(--t-3); line-height: 1; color: var(--inchiostro-tenue); }
-.passi h3 { font-size: var(--t-2); }
-.passi p { margin-top: var(--s-1); }
-.tabella-pratica { grid-column: 5 / 13; margin-top: var(--s-4); border-collapse: collapse; width: 100%; font-size: var(--t-0); }
+/* 3 · Prime foglie */
+.scena--foglie { border-top: 1px solid var(--filo); }
+.passi { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); position: relative; padding-top: var(--s-2); }
+.passi::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--s-2) + 2.4rem); height: 1px; background: var(--filo-forte); transform-origin: left center; }
+.passo__foglia { width: 3rem; height: 2.5rem; margin-bottom: var(--s-3); overflow: visible; }
+.passo__foglia .t { fill: none; stroke: var(--bosco); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.passo__foglia .f { fill: var(--germoglio); fill-opacity: 0.22; }
+.passo__foglia .nervo { stroke-width: 0.9; stroke-opacity: 0.75; }
+.passo h3 { font-size: var(--t-2); }
+.passo p:last-child { margin-top: var(--s-2); }
+.passi__oltre { margin-top: var(--s-4); }
+.tabella-pratica { margin-top: var(--s-6); border-collapse: collapse; width: 100%; max-width: 52rem; font-size: var(--t-0); border-top: 1px solid var(--filo-forte); }
 .tabella-pratica th, .tabella-pratica td { text-align: left; vertical-align: top; padding: 0.7rem 0; border-bottom: 1px solid var(--filo); }
 .tabella-pratica th { width: 11rem; padding-right: var(--s-3); font-weight: 650; }
-.come__oltre { grid-column: 5 / 13; margin-top: var(--s-2); }
+.apertura__luogo { color: var(--inchiostro-tenue); font-size: var(--t-0); }
+.seme__testo > * + * { margin-top: var(--s-3); }
+.seme__testo h1 { margin-top: var(--s-2); }
 
-.medici__testo > * + * { margin-top: var(--s-3); }
-.medici__elenco { grid-column: 5 / 13; list-style: none; padding: 0; columns: 2; column-gap: var(--s-5); border-top: 1px solid var(--filo-forte); }
-.medici__elenco li { break-inside: avoid; display: grid; gap: 0.1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--filo); }
-.medici__nome { font-family: var(--f-titoli); font-size: var(--t-2); color: var(--bosco); line-height: 1.3; }
-.medici__area { font-size: var(--t-0); color: var(--inchiostro-tenue); }
+/* 4 · Nodi */
+.scena--nodi { border-top: 1px solid var(--filo); }
+.scena--nodi .scena__griglia { align-items: start; }
+.nodi__testo { grid-column: 1 / 6; position: sticky; top: var(--s-5); }
+.nodi__testo > * + * { margin-top: var(--s-3); }
+.nodi { grid-column: 7 / 13; list-style: none; padding: 0 0 0 var(--s-4); position: relative; }
+.nodi::before { content: ""; position: absolute; left: 0.4rem; top: 0.9rem; bottom: 0.9rem; width: 1px; background: var(--filo-forte); }
+.nodo { position: relative; padding-block: var(--s-2); border-bottom: 1px solid var(--filo); display: grid; gap: 0.15rem; }
+.nodo::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-4) + 0.4rem - 0.4rem);
+  top: 1.35rem;
+  width: 0.8rem; height: 0.8rem;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--germoglio-tenue);
+  border: 1px solid var(--bosco);
+}
+.nodo__nome { font-family: var(--f-titoli); font-size: var(--t-2); color: var(--bosco); line-height: 1.3; }
+.nodo__area { font-size: var(--t-0); color: var(--inchiostro-tenue); }
 
-.pausa { background: var(--inchiostro); color: var(--carta); padding-block: var(--s-6); }
+/* 5 · Pausa — statica di proposito */
+.pausa { background: var(--inchiostro); color: var(--carta); padding-block: var(--s-7); }
 .pausa__griglia { align-items: end; row-gap: var(--s-5); }
 .pausa__testo { grid-column: 1 / 8; }
 .pausa__testo > * + * { margin-top: var(--s-3); }
+.pausa .etichetta { color: #C9D1C3; }
 .pausa h2 { color: var(--carta); }
 .pausa p { color: #E3E7E1; }
-.pausa__numeri { grid-column: 9 / 13; list-style: none; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.3); }
-.pausa__numeri li { border-bottom: 1px solid rgb(255 255 255 / 0.3); }
+.pausa__numeri { grid-column: 9 / 13; list-style: none; padding: 0; border-top: 1px solid rgb(245 240 230 / 0.3); }
+.pausa__numeri li { border-bottom: 1px solid rgb(245 240 230 / 0.3); }
 .pausa__numeri a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-2); color: var(--carta); text-decoration: none; }
 .pausa__numeri a:hover .pausa__numero { color: #FFF; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-.pausa__numero { font-family: var(--f-titoli); font-size: clamp(3rem, 2.4rem + 3vw, 4.75rem); line-height: 1; font-weight: 400; }
+.pausa__numero { font-family: var(--f-titoli); font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem); line-height: 1; font-weight: 360; letter-spacing: -0.02em; }
 .pausa__nota { font-size: var(--t-0); text-align: right; max-width: 9rem; color: #E3E7E1; }
 .pausa :focus-visible { outline-color: var(--carta); }
 
-.richiesta__testo { grid-column: 5 / 11; }
-.richiesta__testo > * + * { margin-top: var(--s-3); }
+/* 6 · Foglia vera */
+.foglia__testo { grid-column: 1 / 7; }
+.foglia__testo > * + * { margin-top: var(--s-3); }
+.foglia__figura { grid-column: 8 / 12; max-width: 22rem; width: 100%; justify-self: center; }
+.foglia__figura figcaption { text-align: center; }
 .home .piede { margin-top: 0; }
 
+/* Fusto-filo: compare solo con le animazioni guidate dallo scroll */
+.filo { display: none; }
+
+/* Schermi stretti */
 @media (max-width: 62rem) {
-  .apertura__testo, .apertura__figura, .chi__titolo, .chi__testo, .come__titolo, .passi, .tabella-pratica, .come__oltre,
-  .medici__testo, .medici__elenco, .pausa__testo, .pausa__numeri, .richiesta__titolo, .richiesta__testo { grid-column: 1 / -1; }
-  .apertura__figura { max-width: 11rem; }
-  .scena { padding-block: var(--s-6); }
-  .medici__elenco { columns: 1; }
+  .seme__testo, .seme__figura, .radici__figura, .radici__testo, .nodi__testo, .nodi,
+  .pausa__testo, .pausa__numeri, .foglia__testo, .foglia__figura { grid-column: 1 / -1; }
+  .scena--seme { min-height: 0; padding-top: var(--s-5); }
+  .seme__figura { justify-self: center; max-width: 17rem; margin-top: var(--s-2); }
+  .radici__figura { max-width: 14rem; justify-self: center; }
+  .nodi__testo { position: static; }
+  .foglia__figura { max-width: 15rem; }
+  .passi { grid-template-columns: 1fr; gap: var(--s-5); padding-top: 0; padding-left: var(--s-5); }
+  .passi::before { left: 0.6rem; right: auto; top: 0.5rem; bottom: 0.5rem; width: 1px; height: auto; transform-origin: center top; }
+  .passo__foglia { position: absolute; left: calc(-1 * var(--s-5) + 0.6rem); width: 2.25rem; height: 1.9rem; margin: 0; }
+  .passo { position: relative; }
+  .passo h3 { padding-top: 1.9rem; }
 }
 @media (max-width: 40rem) {
-  .pannello { grid-template-columns: 6rem 1fr; gap: var(--s-3); align-items: start; }
+  .pannello { grid-template-columns: 1fr; gap: var(--s-2); }
+  .pannello__tavola { max-width: 10rem; justify-self: start; }
   .fatti > div { grid-template-columns: 1fr; gap: 0.15rem; }
   .tabella-pratica th { width: 7.5rem; }
 }
 
-/* 9. Movimento: un solo momento animato, il palco delle specialità.
-   Solo su schermi larghi, con animazioni guidate dallo scroll e senza riduzione del movimento;
-   altrimenti ogni pannello mostra la sua tavola. */
+/* 9. Movimento — solo con animazioni guidate dallo scroll e senza riduzione del movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .entra { animation: sali 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .entra--2 { animation-delay: 0.08s; }
+  .entra--3 { animation-delay: 0.18s; }
+  .entra--4 { animation-delay: 0.28s; }
+}
+@keyframes sali { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+@keyframes disegna { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes disegna-riempi {
+  0% { stroke-dashoffset: 1.02; fill-opacity: 0; }
+  70% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 0.22; }
+}
+@keyframes compari { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stendi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes stendi-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes gemma { from { transform: rotate(-45deg) scale(0); } to { transform: rotate(-45deg) scale(1); } }
+@keyframes apri-foglia { from { transform: rotate(-38deg) scale(0.35); } to { transform: none; } }
+/* Ciclo di una tavola nel palco: si disegna, resta, si ritrae nel fusto */
 @keyframes tavola-ciclo {
-  0%   { stroke-dashoffset: 1.02; }
-  30%  { stroke-dashoffset: 0; }
-  70%  { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 1.02; }
+  0%   { stroke-dashoffset: 1.02; fill-opacity: 0; opacity: 1; }
+  28%  { stroke-dashoffset: 0; fill-opacity: 0; }
+  38%  { fill-opacity: 0.22; }
+  72%  { stroke-dashoffset: 0; fill-opacity: 0.22; }
+  80%  { fill-opacity: 0; }
+  100% { stroke-dashoffset: 1.02; fill-opacity: 0; }
 }
 @keyframes tavola-ultima {
-  0%   { stroke-dashoffset: 1.02; }
-  45%, 100% { stroke-dashoffset: 0; }
+  0%   { stroke-dashoffset: 1.02; fill-opacity: 0; }
+  40%  { stroke-dashoffset: 0; fill-opacity: 0; }
+  60%, 100% { stroke-dashoffset: 0; fill-opacity: 0.22; }
 }
+@keyframes didascalia-ciclo { 0%, 30% { opacity: 0; } 38%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes didascalia-ultima { 0%, 22% { opacity: 0; } 32%, 100% { opacity: 1; } }
 
 @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 62.0625rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Testi che entrano: piena opacità entro metà dell'ingresso */
+    .entra-vista {
+      animation: sali linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .entra-vista:focus-within { animation: none; }
+
+    /* Disegno dei tratti */
+    .germoglia, .cresce, .apre, .passo__foglia .t {
+      stroke-dasharray: 1 2;
+      animation: disegna linear both;
+    }
+    .f.germoglia, .f.apre, .passo__foglia .f { animation-name: disegna-riempi; }
+
+    /* 0 · il seme germoglia nei primi passi di scorrimento */
+    .germoglia { animation-timeline: scroll(root); animation-range: 0px 380px; }
+
+
+    /* 1 · le radici scendono mentre si legge */
+    .tavola--radici { view-timeline: --radici block; }
+    .cresce { animation-timeline: --radici; animation-range: entry 25% cover 60%; }
+
+    /* 2 · una sola pianta che cambia forma */
     .specialita {
       timeline-scope: --p-endocrinologia, --p-gastroenterologia, --p-ematologia, --p-allergologia-pneumologia, --p-infettivologia;
     }
     .pannello__tavola { display: none; }
     .specialita__palco {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      grid-column: 1 / 6;
+      display: block;
+      grid-column: 1 / 7;
       position: sticky;
-      top: 8svh;
-      height: 84svh;
+      top: 6svh;
+      height: 88svh;
       align-self: start;
     }
-    .tavola--palco { width: auto; height: min(68svh, 32rem); max-width: 100%; }
+    .specialita__palco figure { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .tavola--palco { width: auto; height: min(70svh, 34rem); max-width: 100%; }
+    .specialita__didascalie { display: grid; justify-items: center; text-align: center; }
+    .specialita__didascalie > span { grid-area: 1 / 1; opacity: 0; }
     .specialita__elenco { grid-column: 7 / 13; border-top: 0; }
-    .pannello { grid-template-columns: 1fr; min-height: 70svh; border-bottom: 0; align-content: center; }
+    .pannello { grid-template-columns: 1fr; min-height: 72svh; border-bottom: 0; padding-block: var(--s-6); }
     .pannello + .pannello { border-top: 1px solid var(--filo); }
-    .tavola--palco .parti .t { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; animation: tavola-ciclo linear both; animation-range: entry 35% exit 65%; }
-    .tavola--palco .parti .anello { stroke-dasharray: 0.01 0.02; stroke-dashoffset: 0; animation-name: compari-ciclo; }
+    .tavola--palco .parti .t { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; fill-opacity: 0; animation: tavola-ciclo linear both; animation-range: entry 35% exit 65%; }
+    .tavola--palco .parti .anello { stroke-dasharray: 0.012 0.018; stroke-dashoffset: 0; animation-name: compari-ciclo; }
+    .specialita__didascalie > span { animation: didascalia-ciclo linear both; animation-range: entry 35% exit 65%; }
 
     .pannello--endocrinologia { view-timeline: --p-endocrinologia block; }
     .pannello--gastroenterologia { view-timeline: --p-gastroenterologia block; }
     .pannello--ematologia { view-timeline: --p-ematologia block; }
     .pannello--allergologia-pneumologia { view-timeline: --p-allergologia-pneumologia block; }
     .pannello--infettivologia { view-timeline: --p-infettivologia block; }
-    .tavola--palco .parti--endocrinologia .t { animation-timeline: --p-endocrinologia; }
-    .tavola--palco .parti--gastroenterologia .t { animation-timeline: --p-gastroenterologia; }
-    .tavola--palco .parti--ematologia .t { animation-timeline: --p-ematologia; }
-    .tavola--palco .parti--allergologia-pneumologia .t { animation-timeline: --p-allergologia-pneumologia; }
-    .tavola--palco .parti--infettivologia .t { animation-timeline: --p-infettivologia; animation-name: tavola-ultima; animation-range: entry 35% contain 50%; }
-    .tavola--palco .parti--infettivologia .anello { animation-name: compari-ciclo; }
+    .tavola--palco .parti--endocrinologia .t, .specialita__didascalie > .didascalia--endocrinologia { animation-timeline: --p-endocrinologia; }
+    .tavola--palco .parti--gastroenterologia .t, .specialita__didascalie > .didascalia--gastroenterologia { animation-timeline: --p-gastroenterologia; }
+    .tavola--palco .parti--ematologia .t, .specialita__didascalie > .didascalia--ematologia { animation-timeline: --p-ematologia; }
+    .tavola--palco .parti--allergologia-pneumologia .t, .specialita__didascalie > .didascalia--allergologia-pneumologia { animation-timeline: --p-allergologia-pneumologia; }
+    .tavola--palco .parti--infettivologia .t, .specialita__didascalie > .didascalia--infettivologia { animation-timeline: --p-infettivologia; }
+    .tavola--palco .parti--infettivologia .t { animation-name: tavola-ultima; animation-range: entry 35% contain 50%; }
+    .specialita__didascalie > .didascalia--infettivologia { animation-name: didascalia-ultima; animation-range: entry 35% contain 50%; }
+
+    /* 3 · le prime foglie si aprono, una per passo */
+    .passi { view-timeline: --passi block; }
+    .passi::before { animation: stendi linear both; animation-timeline: --passi; animation-range: entry 20% cover 50%; }
+    .passo { view-timeline: --passo block; }
+    .passo__foglia { transform-box: fill-box; transform-origin: 8% 90%; animation: apri-foglia linear both; animation-timeline: --passo; animation-range: entry 30% cover 45%; }
+    .passo__foglia .t { animation-timeline: --passo; animation-range: entry 30% cover 45%; }
+    .passo > :not(svg) { animation: sali linear both; animation-timeline: --passo; animation-range: entry 10% entry 70%; }
+
+    /* 4 · otto gemme lungo il ramo */
+    .nodi { view-timeline: --nodi block; }
+    .nodi::before { transform-origin: center top; animation: stendi-v linear both; animation-timeline: --nodi; animation-range: entry 10% cover 60%; }
+    .nodo { view-timeline: --nodo block; }
+    .nodo::before { animation: gemma linear both; animation-timeline: --nodo; animation-range: entry 40% entry 100%; }
+    .nodo > span { animation: compari linear both; animation-timeline: --nodo; animation-range: entry 30% entry 90%; }
+
+    /* 6 · la prima foglia vera */
+    .tavola--foglia { view-timeline: --foglia block; }
+    .apre { animation-timeline: --foglia; animation-range: entry 20% cover 55%; }
+
+    /* Fusto-filo lungo tutta la pagina */
+    .filo {
+      display: block;
+      position: fixed;
+      left: clamp(0.25rem, 1.6vw, 2rem);
+      top: 12svh;
+      height: 76svh;
+      width: 1.5rem;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .filo svg { width: 100%; height: 100%; overflow: visible; }
+    .filo__fusto { fill: none; stroke: var(--bosco); stroke-opacity: 0.55; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 1 2; animation: disegna linear both; animation-timeline: scroll(root); }
+    .filo__foglia { fill: var(--germoglio); fill-opacity: 0.7; stroke: var(--bosco); stroke-opacity: 0.55; stroke-width: 0.8; transform-box: fill-box; transform-origin: 50% 100%; animation: compari-scala linear both; animation-timeline: scroll(root); }
+    .filo__foglia--1 { transform-origin: 100% 100%; animation-range: 10% 15%; }
+    .filo__foglia--2 { transform-origin: 0% 100%; animation-range: 26% 31%; }
+    .filo__foglia--3 { transform-origin: 100% 100%; animation-range: 44% 49%; }
+    .filo__foglia--4 { transform-origin: 0% 100%; animation-range: 60% 65%; }
+    .filo__foglia--5 { transform-origin: 100% 100%; animation-range: 78% 83%; }
+    .filo__foglia--6 { animation-range: 95% 100%; }
   }
 }
+@keyframes compari-scala { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
 @keyframes compari-ciclo { 0%, 15% { opacity: 0; } 30%, 75% { opacity: 1; } 90%, 100% { opacity: 0; } }
 
+@media (max-width: 62rem) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .specialita__palco {
+        grid-column: 1 / -1;
+        top: 0;
+        height: 34svh;
+        z-index: 2;
+        background: var(--carta);
+        border-bottom: 1px solid var(--filo);
+        padding-block: var(--s-2);
+      }
+      .tavola--palco { height: calc(34svh - 1.5rem); }
+      .specialita__elenco { grid-column: 1 / -1; }
+      .pannello { min-height: 48svh; padding-block: var(--s-4); align-content: center; }
+      .pannello a { scroll-margin-top: 38svh; }
+      .filo { left: 0.15rem; width: 0.9rem; opacity: 0.6; }
+    }
+  }
+}
 
 
 /* 10. Pagine interne — più sobrie */
@@ -544,7 +704,7 @@ strong { font-weight: 650; }
 
 .avviso-emergenza {
   border-left: 3px solid var(--inchiostro);
-  background: var(--carta-scura);
+  background: #FFFFFF; border: 1px solid var(--filo-forte); border-left: 3px solid var(--inchiostro);
   padding: var(--s-3);
 }
 .avviso-emergenza > * + * { margin-top: var(--s-1); }
@@ -606,7 +766,7 @@ strong { font-weight: 650; }
 }
 
 /* Team */
-.nota-provvisoria { margin-top: var(--s-5); padding: var(--s-2) var(--s-3); border: 1px dashed rgb(134 57 31 / 0.45); background: #FBF6EA; max-width: 46rem; font-size: var(--t-0); }
+.nota-provvisoria { margin-top: var(--s-5); padding: var(--s-2) var(--s-3); border: 1px dashed rgb(134 57 31 / 0.45); background: #FFFFFF; max-width: 46rem; font-size: var(--t-0); }
 .team { list-style: none; padding: 0; margin-top: var(--s-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); }
 .medico { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-items: start; padding-bottom: var(--s-4); border-bottom: 1px solid var(--filo); }
 .medico__ritratto { position: relative; grid-row: 1 / 4; }
@@ -644,7 +804,7 @@ strong { font-weight: 650; }
 /* Modulo di richiesta */
 .modulo-contenitore > * + * { margin-top: var(--s-4); }
 .modulo { display: grid; gap: var(--s-4); max-width: 34rem; }
-.modulo__salute { padding: var(--s-2) var(--s-3); border-left: 3px solid var(--inchiostro); background: var(--carta-scura); font-size: var(--t-0); }
+.modulo__salute { padding: var(--s-2) var(--s-3); border-left: 3px solid var(--inchiostro); background: #FFFFFF; border: 1px solid var(--filo-forte); border-left: 3px solid var(--inchiostro); font-size: var(--t-0); }
 .campo { display: grid; gap: var(--s-1); border: 0; padding: 0; min-width: 0; }
 .campo label, .campo legend { font-weight: 600; color: var(--inchiostro); }
 .campo legend { padding: 0; margin-bottom: var(--s-1); }
