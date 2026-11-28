@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Richiedi una televisita · Germoglio</title>
+  <meta name="description" content="Richiedi una televisita pediatrica specialistica: ti ricontattiamo per fissare l’appuntamento.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self' https://example.invalid; base-uri 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preload" href="/germoglio/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/germoglio/fonts/atkinson-next-var.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/germoglio/css/main.css">
+  <link rel="icon" href="/germoglio/favicon.svg" type="image/svg+xml">
+  <script src="/germoglio/js/js-attivo.js"></script>
+  <script src="/germoglio/js/main.js" defer=""></script>
+</head>
+<body class="">
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <aside class="fascia-emergenza" aria-label="Avvertenza emergenze">
+  <div class="contenitore"><p>La televisita non è un servizio di emergenza. In caso di urgenza chiama il <a href="tel:112"><strong>112</strong></a> o il <a href="tel:118"><strong>118</strong></a>.</p></div>
+</aside>
+
+  <header class="testata">
+  <div class="contenitore testata__riga">
+    <a class="marchio" href="/germoglio/" aria-label="Germoglio, pagina iniziale">
+      <svg class="marchio__segno" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+  <path class="segno-foglia-dx" d="M16 15.5C18.6 9.4 24.6 7.4 28.4 8.6 27 13.8 21.4 16.6 16 15.5Z"></path>
+  <path class="segno-foglia-sx" d="M16 15.5C13.6 11.2 8.6 10 5.4 11.6 6.8 15.6 11.6 17.2 16 15.5Z"></path>
+  <path class="segno-fusto" d="M16 27.5C15.4 23.4 16.6 19.4 16 15.5"></path>
+  <path class="segno-suolo" d="M10.5 27.5H21.5"></path>
+</svg>
+
+      <span class="marchio__nome">germoglio</span>
+    </a>
+    <button class="testata__menu" type="button" aria-expanded="false" aria-controls="navigazione">
+      <span class="testata__menu-apri">Menu</span><span class="testata__menu-chiudi">Chiudi</span>
+    </button>
+    <nav id="navigazione" class="navigazione" aria-label="Principale">
+      <ul>
+        <li><a href="/germoglio/specialita/">Specialità</a></li>
+        <li><a href="/germoglio/team/">Il team</a></li>
+        <li><a href="/germoglio/come-funziona/">Come funziona</a></li>
+        <li><a href="/germoglio/domande-frequenti/">Domande</a></li>
+        <li><a href="/germoglio/contatti/">Contatti</a></li>
+      </ul>
+      <a class="pulsante pulsante--piccolo" href="/germoglio/prenota/">Richiedi una televisita</a>
+    </nav>
+  </div>
+</header>
+
+  <main id="contenuto" tabindex="-1">
+    <article class="pagina">
+  <header class="contenitore intestazione-pagina">
+    <h1>Richiesta di televisita</h1>
+    <p class="attacco">Quattro informazioni per poterti ricontattare. Della salute di tuo figlio parlerai direttamente con il medico.</p>
+  </header>
+  <div class="contenitore griglia pagina__corpo">
+    <div class="prosa modulo-contenitore">
+      
+      <p class="nota-provvisoria">Modulo dimostrativo: in questa versione del sito i dati non vengono inviati né salvati.</p>
+      
+      <div class="modulo__riepilogo" id="riepilogo-errori" tabindex="-1" hidden="">
+        <h2 class="modulo__riepilogo-titolo">Controlla questi campi</h2>
+        <ul></ul>
+      </div>
+      <form class="modulo" action="https://example.invalid/germoglio/richieste" method="post" data-modalita="demo">
+        <p class="modulo__salute"><strong>Non inserire informazioni sulla salute del bambino</strong> (sintomi, diagnosi, terapie): ne parlerai con il medico durante la visita.</p>
+
+        <div class="campo">
+          <label for="nome">Il tuo nome e cognome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required="" maxlength="80">
+          <p class="campo__errore" id="nome-errore" hidden=""></p>
+        </div>
+
+        <fieldset class="campo campo--gruppo">
+          <legend>Età del bambino</legend>
+          <div class="campo__riga">
+            <div>
+              <label for="eta" class="visivamente-nascosto">Età, in numero</label>
+              <input id="eta" name="eta" type="number" inputmode="numeric" min="0" max="18" step="1" required="" class="campo__corto">
+            </div>
+            <div>
+              <label for="eta-unita" class="visivamente-nascosto">Unità di misura dell’età</label>
+              <select id="eta-unita" name="eta_unita">
+                <option value="anni">anni</option>
+                <option value="mesi">mesi</option>
+              </select>
+            </div>
+          </div>
+          <p class="campo__errore" id="eta-errore" hidden=""></p>
+        </fieldset>
+
+        <div class="campo">
+          <label for="specialita">Specialità</label>
+          <select id="specialita" name="specialita" required="">
+            <option value="">Scegli una specialità</option>
+            <option value="endocrinologia">Endocrinologia</option>
+            <option value="gastroenterologia">Gastroenterologia</option>
+            <option value="ematologia">Ematologia</option>
+            <option value="allergologia-pneumologia">Allergologia e pneumologia</option>
+            <option value="infettivologia">Infettivologia</option>
+            <option value="non-so">Non so, vorrei un’indicazione</option>
+          </select>
+          <p class="campo__errore" id="specialita-errore" hidden=""></p>
+        </div>
+
+        <fieldset class="campo campo--gruppo">
+          <legend>Come preferisci essere ricontattato?</legend>
+          <div class="campo__scelte">
+            <label class="scelta"><input type="radio" name="canale" value="telefono" checked=""> Telefono</label>
+            <label class="scelta"><input type="radio" name="canale" value="email"> Email</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="recapito" id="recapito-etichetta">Numero di telefono</label>
+          <input id="recapito" name="recapito" type="tel" autocomplete="tel" required="" maxlength="120">
+          <p class="campo__errore" id="recapito-errore" hidden=""></p>
+        </div>
+
+        <div class="campo campo--esca" aria-hidden="true">
+          <label for="sito_web">Lascia vuoto questo campo</label>
+          <input id="sito_web" name="sito_web" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label class="scelta scelta--consenso">
+            <input id="consenso" name="consenso" type="checkbox" value="si" required="">
+            <span>Ho letto l’<a href="/germoglio/privacy/">informativa privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato.</span>
+          </label>
+          <p class="campo__errore" id="consenso-errore" hidden=""></p>
+        </div>
+
+        <p><button class="pulsante" type="submit">Invia la richiesta</button></p>
+        <p class="modulo__dopo">Ti ricontattiamo entro <span class="segnaposto">[tempo da definire]</span>.</p>
+      </form>
+    </div>
+    <aside class="pagina__laterale" aria-label="Informazioni utili">
+      <div class="avviso-emergenza">
+  <p class="avviso-emergenza__titolo">La televisita non è adatta alle emergenze.</p>
+  <p>In caso di urgenza chiama subito il <a href="tel:112">112</a> o il <a href="tel:118">118</a>.</p>
+</div>
+
+      <div class="riquadro-richiesta">
+        <p class="riquadro__titolo">Che cosa succede dopo</p>
+        <p>La segreteria ti richiama, verifica che la televisita sia adatta e fissa con te data e ora. <a href="/germoglio/come-funziona/">Come funziona</a></p>
+      </div>
+    </aside>
+  </div>
+</article>
+
+  </main>
+  <footer class="piede">
+  <div class="contenitore piede__griglia">
+    <div class="piede__marchio">
+      <p class="piede__nome">germoglio</p>
+      <p>Telemedicina pediatrica multispecialistica.</p>
+    </div>
+    <div>
+      <h2 class="etichetta">Società</h2>
+      <p><span class="segnaposto">[Ragione sociale da definire]</span><br>
+      P.IVA <span class="segnaposto">[P.IVA da inserire]</span><br>
+      <span class="segnaposto">[Indirizzo della sede]</span>, <span class="segnaposto">[CAP]</span> <span class="segnaposto">[Comune]</span> (PR)</p>
+      <p>Direttore sanitario: <span class="segnaposto">[Nome e cognome del direttore sanitario]</span></p>
+    </div>
+    <div>
+      <h2 class="etichetta">Pagine</h2>
+      <ul class="piede__elenco">
+        <li><a href="/germoglio/specialita/">Specialità</a></li>
+        <li><a href="/germoglio/team/">Il team</a></li>
+        <li><a href="/germoglio/come-funziona/">Come funziona</a></li>
+        <li><a href="/germoglio/domande-frequenti/">Domande frequenti</a></li>
+        <li><a href="/germoglio/prenota/">Richiedi una televisita</a></li>
+        <li><a href="/germoglio/contatti/">Contatti</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="etichetta">Note legali</h2>
+      <ul class="piede__elenco">
+        <li><a href="/germoglio/privacy/">Informativa privacy</a></li>
+        <li><a href="/germoglio/cookie/">Cookie</a></li>
+      </ul>
+      <p class="piede__nota">Questo sito non usa cookie di profilazione né strumenti di tracciamento.</p>
+    </div>
+  </div>
+  <div class="contenitore piede__fondo">
+    <p><span>Le informazioni di questo sito hanno carattere informativo e non sostituiscono il parere del pediatra curante. In caso di emergenza chiama il 112 o il 118.</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
